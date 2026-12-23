@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ancient civilizations atlas</title>
-<meta name="claude:search" content="An interactive bilingual (Portuguese and English) atlas of 55 ancient and classical civilizations and empires, from Sumer and Egypt to the Mongols and the Inca. A time slider moves through 5,000 years while detailed territories grow and shrink on a world map, with cities, monuments and historical events marked and filterable, a ranking of the largest powers in each era, and a timeline chart of rises and falls. Works like a historical atlas combined with a chronological chart of empires.">
+<meta name="claude:search" content="An interactive bilingual (Portuguese and English) atlas of 79 ancient, classical and medieval civilizations and empires, from Sumer and Egypt to the Mongols and the Inca. A time slider moves through 5,000 years while territories grow and shrink on a shaded-relief world map with a slight raised, 3D look, with cities, monuments and historical events marked and filterable, a ranking of the largest powers in each era, and a timeline chart of rises and falls. Works like a historical atlas combined with a chronological chart of empires.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -13,9 +13,8 @@
    PICTURE: the world map itself, pigment-tinted territories over stone land, with cities, monuments and events pinned on it
    COLOUR and TYPE: white ground, pale sea, stone land, one earth pigment per civilization; Cinzel for title and year, Spectral for text
    LAYOUT: map with side panel, controls and filters under the map, full-width timeline below; stacks on phones */
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#0f1315);--ink:light-dark(#1b2023,#e9e7e2);--mute:light-dark(#5b6266,#9ea5a8);--line:light-dark(#dcdfdf,#2b3134);--panel:light-dark(#f1f3f1,#172024);--sea:light-dark(#cfe0e3,#14262d);--land:light-dark(#e9e5dc,#2a302d);--coast:light-dark(#b3ad9e,#435049);--river:light-dark(#86afba,#3b6b7a);--halo:light-dark(rgba(251,251,249,.92),rgba(12,16,18,.9));--fo:.58}
-:root[data-theme=light]{color-scheme:light;--fo:.58}:root[data-theme=dark]{color-scheme:dark;--fo:.7}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fo:.7}}
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#0f1315);--ink:light-dark(#1b2023,#e9e7e2);--mute:light-dark(#5b6266,#9ea5a8);--line:light-dark(#dcdfdf,#2b3134);--panel:light-dark(#f1f3f1,#172024);--sea:light-dark(#b9d2d9,#0e1e26);--shelf:light-dark(#e6f1f2,#24444f);--land:light-dark(#efe9dd,#3a413d);--coast:light-dark(#8f8a7c,#0b1216);--rim:light-dark(rgba(58,48,36,.55),rgba(4,8,10,.62));--river:light-dark(#7ba6b3,#4d8296);--halo:light-dark(rgba(251,251,249,.92),rgba(12,16,18,.9))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Spectral,Georgia,serif;overflow-x:clip}
 h1,h2,h3{margin:0;font-weight:600;line-height:1.1}h2,h3{font-size:20px}
@@ -47,15 +46,7 @@ button,select{font:inherit;color:inherit}a{color:inherit}
 .map{height:clamp(300px,60vw,660px);background:var(--sea);border-radius:12px;overflow:hidden;touch-action:none}
 @media(min-width:1000px){.map{height:clamp(420px,64vh,680px)}}
 .map svg{cursor:grab}.map svg:active{cursor:grabbing}
-.grat{fill:none;stroke:var(--ink);stroke-opacity:.07;vector-effect:non-scaling-stroke}
-.land{fill:var(--land);stroke:var(--coast);stroke-width:.6;vector-effect:non-scaling-stroke}
-.lake{fill:var(--sea);stroke:var(--river);stroke-width:.5;vector-effect:non-scaling-stroke}
-.riv{fill:none;stroke:var(--river);stroke-width:1;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.ter{fill-opacity:var(--fo);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill-opacity .2s}
-.ter.apx{fill-opacity:calc(var(--fo)*.55);stroke-dasharray:5 3}
-.ter.dom{stroke:var(--ink)!important;stroke-width:1.4;stroke-opacity:.7}
-.ter.dim{fill-opacity:calc(var(--fo)*.35);stroke-opacity:.5}.ter.hov,.ter.on{fill-opacity:.88;stroke-width:2.4}
-.gone{pointer-events:none}
+#mcv{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
 text.lb,text.pl,text.el{font:italic 400 13px Spectral,Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 .lb.on,.lb.dm{font-style:normal;font-weight:600}.pl{font-style:normal}.el{font-style:normal;font-weight:600}
 .pm{cursor:pointer}.pm .hit,.em .hit{fill:transparent;stroke:none}
@@ -72,7 +63,6 @@ text.lb,text.pl,text.el{font:italic 400 13px Spectral,Georgia,serif;fill:var(--i
 .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none;text-align:center;padding:16px}
 .tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.12);display:grid;max-width:260px}
 .tip span{color:var(--mute)}.tip[hidden]{display:none}
-.ter.pw{fill-opacity:.9}.ter.pw.apx{fill-opacity:.35}.ter.heg{stroke:var(--ink)!important;stroke-width:2.4}
 .mtl{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:nowrap}
 .mm{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
 .mtl .lang{background:var(--bg)}.mtl .lang button{height:40px;min-width:44px;font-size:14px}
@@ -82,6 +72,7 @@ text.lb,text.pl,text.el{font:italic 400 13px Spectral,Georgia,serif;fill:var(--i
 .al .eraL{font-size:13px;color:var(--ink);background:var(--panel);border-radius:8px;padding:8px 10px;margin:4px 0 6px}</style>
 <section aria-label="Mapa">
 <div class="fig map" id="map">
+<canvas id="mcv" aria-hidden="true"></canvas>
 <svg id="msvg" role="img" aria-label="Mapa"></svg>
 <p class="yb" aria-live="polite"><b id="yb"></b><span id="ybd"></span></p>
 <div class="zb"><button id="zin" aria-label="+">+</button><button id="zout" aria-label="−">−</button><button id="zre" aria-label="World"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c3 3 3 13 0 16M10 2c-3 3-3 13 0 16"/></svg></button></div>
@@ -205,14 +196,14 @@ const MOMENTS = [
   {y: -1274, c: 'hittite', t: ['Battle of Kadesh', 'Batalha de Kadesh']}, {y: -500, c: 'persia', t: ['Persia at its height', 'Pérsia no auge']},
   {y: -323, c: 'macedon', t: ['Death of Alexander', 'Morte de Alexandre']}, {y: -100, c: 'qinhan', t: ['Rome, Parthia and Han', 'Roma, Pártia e Han']},
   {y: 117, c: 'rome', t: ['Rome at its largest', 'Roma no auge']}, {y: 450, c: 'teotihuacan', t: ['Teotihuacan at its height', 'Teotihuacan no auge']},
-  {y: 720, c: 'umayyad', t: ['Umayyad Caliphate', 'Califado Omíada']}, {y: 1150, c: 'khmer', t: ['Angkor Wat built', 'Construção de Angkor Wat']},
+  {y: 650, c: 'rashidun', t: ['First Arab conquests', 'Primeiras conquistas árabes']}, {y: 720, c: 'umayyad', t: ['Umayyad Caliphate', 'Califado Omíada']}, {y: 800, c: 'franks', t: ['Charlemagne crowned', 'Coroação de Carlos Magno']}, {y: 1090, c: 'seljuk', t: ['Seljuk Empire at its peak', 'Império Seljúcida no auge']}, {y: 1150, c: 'khmer', t: ['Angkor Wat built', 'Construção de Angkor Wat']},
   {y: 1280, c: 'mongol', t: ['Mongol Empire at its peak', 'Império Mongol no auge']}, {y: 1324, c: 'mali', t: ["Mansa Musa's pilgrimage", 'Peregrinação de Mansa Musa']},
   {y: 1500, c: 'inca', t: ['Aztecs and Inca', 'Astecas e incas']}];
 const TX = {
- en: {title: 'Rise and fall of ancient civilizations', intro: 'Move through 5,000 years, from the first cities of Sumer to the Inca. Watch 55 civilizations and empires gain and lose ground, see the cities, monuments and events that marked them, and find out which powers dominated each age.',
+ en: {title: 'Rise and fall of ancient civilizations', intro: 'Move through 5,000 years, from the first cities of Sumer to the Inca. Watch 79 civilizations and empires gain and lose ground, see the cities, monuments and events that marked them, and find out which powers dominated each age.',
   play: 'Play', pause: 'Pause', back: 'Back 100 years', fwd: 'Forward 100 years', year: 'Year', speed: 'Playback speed', shade: 'shading: how many civilizations existed', moments: 'Jump to a moment',
   filters: 'Filters', layers: 'Show on map', region: 'Region', dominance: 'Dominant powers', evkinds: 'Event types', evwin: 'Events within', placeset: 'Cities and sites', all: 'All regions',
-  L_ter: 'Territories', L_city: 'Cities', L_site: 'Sites & monuments', L_ev: 'Events', L_dom: 'Dominance', L_riv: 'Rivers', top: 'Top', hl: 'Highlight', only: 'Only these',
+  L_ter: 'Territories', L_city: 'Cities', L_site: 'Sites & monuments', L_ev: 'Events', L_dom: 'Dominance', L_riv: 'Rivers', L_rel: 'Relief', top: 'Top', hl: 'Highlight', only: 'Only these',
   K_battle: 'Battles', K_founding: 'Foundings', K_fall: 'Falls & destruction', K_politics: 'Politics & treaties', K_culture: 'Culture, faith & science', K_building: 'Buildings',
   W_25: '±25 yrs', W_100: '±100 yrs', W_250: '±250 yrs', W_all: 'all', imp1: 'Main only', imp3: 'All',
   tabdom: 'Dominant', tabciv: 'Civilizations', tabev: 'Events', domh: 'Largest powers in {y}', domnote: 'Ranked by the area of each territory as mapped; dashed, approximate outlines are left out. Area is a rough proxy for power: steppe empires cover vast, thinly settled land.',
@@ -223,14 +214,14 @@ const TX = {
   capital: 'Capital', city: 'City', site: 'Site or monument', period: 'Period', since: 'from {a}', civ: 'Civilization', involved: 'Involved', goto: 'Go to {y}', zoom: 'Zoom in', close: 'Close',
   tltitle: 'When they rose and fell', tltext: 'The first band shows how much of the mapped territory the largest power held (hegemony), coloured by that power; the next shows the three largest powers at each moment, then the events, then one bar per civilization from its conventional start to its end (white ticks mark when its borders change). Drag across the chart to move through time; tap a bar, band or event to open it.',
   podium: 'Largest', evrow: 'Events', hegrow: 'Hegemony', mm_civ: 'Civilizations', mm_pow: 'Power', mmlabel: 'Map colours', lg_t: 'Share of the mapped territory', lg_n: 'Dashed: approximate outline, not ranked', lg_r: 'within the selected region', era_uni: 'Hegemony: {n} ({p} of the mapped territory)', era_bi: 'Bipolar era: {n} × {m}', era_multi: 'Multipolar era · largest: {n} ({p})', era_single: 'Only one mapped power: {n}', share: 'Share of the mapped territory', hegtip: '{y}: {n} holds {p}', loading: 'Loading borders… {k} KB', failed: 'The borders could not load. The timeline still works.', nolib: 'The map library could not load. The timeline still works.',
-  howh: 'How to read the map', how1: 'Most territories come from Cliopatria, a dataset that redraws each state whenever its borders change, so shapes now shift every few years or decades. For the ancient Andes, Great Zimbabwe and a few early periods there is no such data; those outlines come from an older, coarser source and are drawn dashed and paler. Many early states held cities and river valleys rather than fixed frontiers, so read the shading as approximate reach.',
-  how2: 'The Power view colours each territory by its share of the territory of all civilizations mapped that year (with a region selected, only within that region). A year counts as a hegemony when the largest power holds at least 45% and twice the second; as bipolar when the two largest hold 60% or more and the second has at least half the first; otherwise as multipolar. Start and end dates are conventional and rounded; historians differ, especially for early cultures. Dominance is ranked by mapped area, which favours large, thinly populated empires; it says nothing about population, wealth or culture.', srch: 'Sources',
-  src: 'Borders: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a> (Seshat Global History Databank, CC BY 4.0), simplified and trimmed to coastlines; for a few cultures, <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> by André Ourednik (GPL-3.0). Coastlines, rivers and lakes: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Dates, places, events and summaries compiled from standard historical references.',
+  howh: 'How to read the map', how1: 'Most territories come from Cliopatria, a dataset that redraws each state whenever its borders change, so shapes now shift every few years or decades. For the ancient Andes, Great Zimbabwe and a few early periods there is no such data; those outlines come from an older, coarser source and are drawn dashed and paler. Many early states held cities and river valleys rather than fixed frontiers, so read the shading as approximate reach. Where the data stopped short of the shore, the territory was extended to the coast, small islands follow the nearest coast, and inland borders were smoothed.',
+  how2: 'The Power view colours each territory by its share of the territory of all civilizations mapped that year (with a region selected, only within that region). A year counts as a hegemony when the largest power holds at least 45% and twice the second; as bipolar when the two largest hold 60% or more and the second has at least half the first; otherwise as multipolar. Start and end dates are conventional and rounded; historians differ, especially for early cultures. Dominance is ranked by mapped area, which favours large, thinly populated empires; it says nothing about population, wealth or culture. Steppe confederations such as the Xianbei and Kipchaks therefore rank high. Rival states of divided China are drawn and ranked together.', srch: 'Sources',
+  src: 'Borders: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a> (Seshat Global History Databank, CC BY 4.0), smoothed and fitted to the coastline; for a few cultures, <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> by André Ourednik (GPL-3.0). Coastlines, rivers, lakes and shaded relief: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Dates, places, events and summaries compiled from standard historical references.',
   km_m: '{v} million km²', km_k: '{v} km²', km_s: 'under 1,000 km²', bce: 'BCE', ce: 'CE'},
- pt: {title: 'Ascensão e queda das civilizações antigas', intro: 'Percorra 5.000 anos, das primeiras cidades da Suméria aos incas. Veja 55 civilizações e impérios ganharem e perderem território, as cidades, os monumentos e os eventos que marcaram cada um, e quais potências dominavam cada época.',
+ pt: {title: 'Ascensão e queda das civilizações antigas', intro: 'Percorra 5.000 anos, das primeiras cidades da Suméria aos incas. Veja 79 civilizações e impérios ganharem e perderem território, as cidades, os monumentos e os eventos que marcaram cada um, e quais potências dominavam cada época.',
   play: 'Reproduzir', pause: 'Pausar', back: 'Voltar 100 anos', fwd: 'Avançar 100 anos', year: 'Ano', speed: 'Velocidade', shade: 'sombra: quantas civilizações existiam', moments: 'Ir para um momento',
   filters: 'Filtros', layers: 'Mostrar no mapa', region: 'Região', dominance: 'Potências dominantes', evkinds: 'Tipos de evento', evwin: 'Eventos a até', placeset: 'Cidades e sítios', all: 'Todas as regiões',
-  L_ter: 'Territórios', L_city: 'Cidades', L_site: 'Sítios e monumentos', L_ev: 'Eventos', L_dom: 'Dominância', L_riv: 'Rios', top: 'Top', hl: 'Destacar', only: 'Só estas',
+  L_ter: 'Territórios', L_city: 'Cidades', L_site: 'Sítios e monumentos', L_ev: 'Eventos', L_dom: 'Dominância', L_riv: 'Rios', L_rel: 'Relevo', top: 'Top', hl: 'Destacar', only: 'Só estas',
   K_battle: 'Batalhas', K_founding: 'Fundações', K_fall: 'Quedas e destruições', K_politics: 'Política e tratados', K_culture: 'Cultura, fé e ciência', K_building: 'Construções',
   W_25: '±25 anos', W_100: '±100 anos', W_250: '±250 anos', W_all: 'todos', imp1: 'Só as principais', imp3: 'Todas',
   tabdom: 'Dominantes', tabciv: 'Civilizações', tabev: 'Eventos', domh: 'Maiores potências em {y}', domnote: 'Ranking pela área de cada território no mapa; contornos aproximados (tracejados) ficam de fora. Área é uma medida aproximada de poder: impérios das estepes cobrem terras enormes e pouco povoadas.',
@@ -241,14 +232,14 @@ const TX = {
   capital: 'Capital', city: 'Cidade', site: 'Sítio ou monumento', period: 'Período', since: 'desde {a}', civ: 'Civilização', involved: 'Envolvidos', goto: 'Ir para {y}', zoom: 'Aproximar', close: 'Fechar',
   tltitle: 'Quando surgiram e caíram', tltext: 'A primeira faixa mostra quanto do território mapeado a maior potência tinha (hegemonia), na cor dessa potência; a seguinte mostra as três maiores potências em cada momento; depois vêm os eventos e uma barra por civilização, do início ao fim convencionais (os traços brancos marcam quando as fronteiras mudam). Arraste pelo gráfico para andar no tempo; toque numa barra, faixa ou evento para abri-lo.',
   podium: 'Maiores', evrow: 'Eventos', hegrow: 'Hegemonia', mm_civ: 'Civilizações', mm_pow: 'Poder', mmlabel: 'Cores do mapa', lg_t: 'Fatia do território mapeado', lg_n: 'Tracejado: contorno aproximado, fora do ranking', lg_r: 'dentro da região escolhida', era_uni: 'Hegemonia: {n} ({p} do território mapeado)', era_bi: 'Era bipolar: {n} × {m}', era_multi: 'Era multipolar · maior: {n} ({p})', era_single: 'Só uma potência mapeada: {n}', share: 'Fatia do território mapeado', hegtip: '{y}: {n} tem {p}', loading: 'Carregando fronteiras… {k} KB', failed: 'Não foi possível carregar as fronteiras. A linha do tempo continua funcionando.', nolib: 'Não foi possível carregar a biblioteca do mapa. A linha do tempo continua funcionando.',
-  howh: 'Como ler o mapa', how1: 'A maioria dos territórios vem do Cliopatria, uma base que redesenha cada Estado sempre que suas fronteiras mudam; por isso os contornos agora mudam a cada poucos anos ou décadas. Para os Andes antigos, o Grande Zimbábue e alguns períodos muito antigos não há esses dados; esses contornos vêm de uma fonte mais antiga e grosseira e aparecem tracejados e mais claros. Muitos Estados antigos controlavam cidades e vales de rios, não fronteiras fixas: leia as áreas como alcance aproximado.',
-  how2: 'A visão Poder pinta cada território pela fatia que ele tem do território de todas as civilizações mapeadas naquele ano (com uma região escolhida, só dentro dela). Um ano conta como hegemonia quando a maior potência tem pelo menos 45% e o dobro da segunda; como bipolar quando as duas maiores somam 60% ou mais e a segunda tem pelo menos metade da primeira; os demais são multipolares. As datas de início e fim são convencionais e arredondadas; os historiadores divergem, sobretudo para as culturas mais antigas. A dominância é medida pela área no mapa, o que favorece impérios grandes e pouco povoados; não diz nada sobre população, riqueza ou cultura.', srch: 'Fontes',
-  src: 'Fronteiras: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a> (Seshat Global History Databank, CC BY 4.0), simplificadas e recortadas pela linha de costa; para algumas culturas, <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>, de André Ourednik (GPL-3.0). Costas, rios e lagos: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (domínio público). Datas, lugares, eventos e resumos reunidos a partir de referências históricas consagradas.',
+  howh: 'Como ler o mapa', how1: 'A maioria dos territórios vem do Cliopatria, uma base que redesenha cada Estado sempre que suas fronteiras mudam; por isso os contornos agora mudam a cada poucos anos ou décadas. Para os Andes antigos, o Grande Zimbábue e alguns períodos muito antigos não há esses dados; esses contornos vêm de uma fonte mais antiga e grosseira e aparecem tracejados e mais claros. Muitos Estados antigos controlavam cidades e vales de rios, não fronteiras fixas: leia as áreas como alcance aproximado. Onde o dado parava antes do mar, o território foi estendido até a costa; as ilhas pequenas seguem o litoral mais próximo, e as fronteiras em terra foram suavizadas.',
+  how2: 'A visão Poder pinta cada território pela fatia que ele tem do território de todas as civilizações mapeadas naquele ano (com uma região escolhida, só dentro dela). Um ano conta como hegemonia quando a maior potência tem pelo menos 45% e o dobro da segunda; como bipolar quando as duas maiores somam 60% ou mais e a segunda tem pelo menos metade da primeira; os demais são multipolares. As datas de início e fim são convencionais e arredondadas; os historiadores divergem, sobretudo para as culturas mais antigas. A dominância é medida pela área no mapa, o que favorece impérios grandes e pouco povoados; não diz nada sobre população, riqueza ou cultura. Por isso confederações das estepes, como os xianbei e os quipchaques, aparecem no alto do ranking. Os Estados rivais da China dividida são desenhados e contados juntos.', srch: 'Fontes',
+  src: 'Fronteiras: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a> (Seshat Global History Databank, CC BY 4.0), suavizadas e ajustadas à linha de costa; para algumas culturas, <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>, de André Ourednik (GPL-3.0). Costas, rios, lagos e relevo sombreado: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (domínio público). Datas, lugares, eventos e resumos reunidos a partir de referências históricas consagradas.',
   km_m: '{v} milhões de km²', km_s: 'menos de 1.000 km²', km_k: '{v} km²', bce: 'a.C.', ce: 'd.C.'}};
 let DATA = null, CIVS = [], REGS = [], PLACES = [], EVENTS = [], byId = {}, plById = {}, evById = {};
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const st = {y: 117, sel: null, reg: 'all', speed: 100, playing: false, lang: (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en',
-  lay: {ter: 1, city: 1, site: 1, ev: 1, dom: 1, riv: 1}, evk: {battle: 1, founding: 1, fall: 1, politics: 1, culture: 1, building: 1}, win: 100, top: 3, dm: 'hl', imp: 3, tab: 'dom', color: 'civ'};
+  lay: {ter: 1, city: 1, site: 1, ev: 1, dom: 1, riv: 1, rel: 1}, evk: {battle: 1, founding: 1, fall: 1, politics: 1, culture: 1, building: 1}, win: 100, top: 3, dm: 'hl', imp: 3, tab: 'dom', color: 'civ'};
 try { const s = JSON.parse(localStorage.getItem('ancient-atlas-2') || 'null'); if (s) for (const k of ['y', 'sel', 'reg', 'speed', 'lang', 'win', 'top', 'dm', 'imp', 'tab', 'color']) if (s[k] != null) st[k] = s[k]; if (s && s.lay) Object.assign(st.lay, s.lay); if (s && s.evk) Object.assign(st.evk, s.evk); } catch (e) {}
 const Q = new URLSearchParams(location.search), QS = Q.has('y') || Q.has('civ') || Q.has('place') || Q.has('ev');
 if (Q.get('lang') === 'pt' || Q.get('lang') === 'en') st.lang = Q.get('lang');
@@ -272,6 +263,7 @@ function kfOf(c, y) { const K = c.kf; let lo = -1, hi = -1; for (let i = 0; i < 
   const dl = y - K[lo][1], dh = K[hi][0] - y;
   if (K[lo][2] === 'c' && K[hi][2] === 'c') return dl <= 10 ? lo : -1; // a real gap in the data: no territory of its own then
   return dl > 150 && dh < dl ? hi : lo; }
+const precise = c => { const K = c.kf.filter(k => k[2] === 'c'); return K.length ? K : c.kf; };
 function kfNear(c, y) { const K = c.kf; let b = 0, bd = 1e9; K.forEach((k, i) => { const d = y < k[0] ? k[0] - y : y > k[1] ? y - k[1] : 0; if (d < bd) { bd = d; b = i; } }); return b; }
 const livingAt = y => CIVS.filter(c => alive(c, y) && inReg(c));
 const activeAt = y => CIVS.filter(c => alive(c, y) && inReg(c) && c.kf.length && kfOf(c, y) >= 0);
@@ -287,57 +279,137 @@ let curSI = {rk: [], era: {t: 'none'}}, shareMap = new Map();
 const evVis = (e, y) => st.evk[e.k] && inReg(e) && (st.win === 0 || Math.abs(e.y - y) <= st.win);
 const plVis = (p, y) => p.a <= y && y <= p.b && inReg(p) && (p.k === 'site' ? st.lay.site : st.lay.city) && p.i <= st.imp;
 
-/* ---------- map ---------- */
+/* ---------- map ----------
+   Territories are stretched a little past the shore when the data is built, then cut here by the same land shape that is drawn on screen,
+   so land and territory always share one coastline at any zoom. Canvases, bottom to top: sea, slab (land + relief + territories), lines. */
 const mapEl = $('map'), tip = $('tip'), ld = $('ld'), hasD3 = !!(window.d3 && window.topojson);
-let svgM, gZ, gG, gLd, gK, gR, gT, gO, gP, gE, proj, path, zoom, T = {k: 1, apply: p => p, applyY: y => y}, MW = 0, MH = 0, geo = null, landF, lakeF, rivF, hov = null, domSet = new Map();
-const feats = new Map(), dC = new Map(), cC = new Map();
+const cvM = $('mcv'), cxM = cvM.getContext('2d');
+let svgM, gO, gP, gE, proj, path, zoom, T = {k: 1, x: 0, y: 0, apply: p => p, applyY: y => y}, MW = 0, MH = 0, geo = null, landF, coastF = null, lakeF, rivF, hov = null, domSet = new Map();
+const feats = new Map(), pC = new Map(), cC = new Map();
 const key = (c, y) => c.id + '|' + kfOf(c, y);
-const dOf = k => { if (!dC.has(k)) dC.set(k, feats.has(k) ? path(feats.get(k)) || '' : ''); return dC.get(k); };
+const pOf = k => { if (!pC.has(k)) pC.set(k, new Path2D(feats.has(k) ? path(feats.get(k)) || '' : '')); return pC.get(k); };
 const cenOf = k => { if (!cC.has(k)) { const f = feats.get(k); let best = null, ba = -1; if (f) for (const p of f.geometry.coordinates) { const g = {type: 'Polygon', coordinates: p}, a = d3.geoArea(g); if (a > ba && a < 2 * Math.PI) { ba = a; best = g; } } cC.set(k, best ? {c: path.centroid(best), b: path.bounds(f)} : {c: [-999, -999], b: [[-999, -999], [-999, -999]]}); } return cC.get(k); };
 const cv = document.createElement('canvas').getContext('2d');
 const tw = (s, b, it) => { cv.font = `${it ? 'italic ' : ''}${b ? '600' : '400'} 13px Spectral, Georgia, serif`; return cv.measureText(s).width; };
+
+/* buffers */
+const B = {}; for (const n of ['mask', 'sea', 'base', 'lines', 'terr', 'disp', 'slab', 'side', 'shade', 'soft']) { const c = document.createElement('canvas'); B[n] = {c, x: c.getContext('2d')}; }
+let DPR = 1, PW = 0, PH = 0, relief = null, pLand = null, pCoast = null, pLake = null, pRiv = null, pGrat = null, drawn = [], VT = {k: 1, x: 0, y: 0}, C = {};
+let need = {view: false, terr: false}, rafM = 0, viewT = 0, viewAt = 0, cost = 0, fadeT = 0, lastF = 0;
+const probe = document.createElement('i'); probe.style.display = 'none'; document.body.append(probe);
+const css = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+function readTheme() { for (const v of ['sea', 'shelf', 'land', 'coast', 'river', 'ink', 'bg', 'rim']) C[v] = css('--' + v); const m = C.bg.match(/[\d.]+/g).map(Number); C.dark = m[0] + m[1] + m[2] < 382; }
+const wipe = b => { b.x.setTransform(1, 0, 0, 1, 0, 0); b.x.globalCompositeOperation = 'source-over'; b.x.globalAlpha = 1; b.x.clearRect(0, 0, b.c.width, b.c.height); return b.x; };
+const world = x => x.setTransform(DPR * VT.k, 0, 0, DPR * VT.k, DPR * VT.x, DPR * VT.y);
+const flat = x => x.setTransform(1, 0, 0, 1, 0, 0);
+const op = (x, o, a = 1) => { x.globalCompositeOperation = o; x.globalAlpha = a; };
+const relOn = () => st.lay.rel !== 0;
+function drawRelief(x, a) { if (!relief || !relOn()) return; const s = proj.scale(), [tx0, ty0] = proj.translate(); world(x); op(x, 'source-atop', a * Math.max(.55, Math.min(1, 1.2 - VT.k * .03))); x.imageSmoothingQuality = 'high'; x.drawImage(relief, tx0 - RB.x * s, ty0 - RB.y1 * s, 2 * RB.x * s, (RB.y1 - RB.y0) * s); flat(x); op(x, 'source-over'); }
+const RB = {x: 2.735384723480633, y0: -1.0445702651848194, y1: 1.3823433846208852}; // extent of relief.webp in projection units
+function silhouette(b, src, col) { const x = wipe(b); x.drawImage(src, 0, 0); op(x, 'source-in'); x.fillStyle = col; x.fillRect(0, 0, PW, PH); op(x, 'source-over'); return b.c; }
+function blurInto(x, src, div, a) { const s = B.soft, w = Math.max(2, Math.round(PW / div)), h = Math.max(2, Math.round(PH / div)); s.c.width = w; s.c.height = h; s.x.imageSmoothingQuality = 'high'; s.x.drawImage(src, 0, 0, w, h); x.imageSmoothingQuality = 'high'; x.globalAlpha = a; x.drawImage(s.c, 0, 0, w, h, 0, 0, PW, PH); x.globalAlpha = 1; }
+
+/* sea, land, relief and line work: only when the view, theme or size changes */
+function drawBase() {
+  const LP = coastF && VT.k >= 2.4 ? (pCoast ||= new Path2D(path(coastF))) : pLand, k = VT.k, lift = relOn();
+  let x = wipe(B.mask); world(x); x.fill(LP, 'evenodd'); op(x, 'destination-out'); x.fill(pLake); op(x, 'source-over');
+  x = wipe(B.sea); x.fillStyle = C.sea; x.fillRect(0, 0, PW, PH);
+  if (lift) { silhouette(B.shade, B.mask.c, C.shelf); blurInto(x, B.shade.c, 46 * DPR, .55); blurInto(x, B.shade.c, 16 * DPR, .6); blurInto(x, B.shade.c, 5 * DPR, .45); }
+  world(x); x.strokeStyle = C.ink; x.globalAlpha = .055; x.lineWidth = .8 / k; x.stroke(pGrat); flat(x); x.globalAlpha = 1;
+  if (lift) { x.save(); x.shadowColor = C.dark ? 'rgba(0,0,0,.6)' : 'rgba(20,40,50,.38)'; x.shadowBlur = 7 * DPR; x.shadowOffsetX = PW + 2.5 * DPR; x.shadowOffsetY = 5 * DPR; x.drawImage(B.mask.c, -PW, 0); x.restore(); }
+  x = wipe(B.base); x.drawImage(B.mask.c, 0, 0); op(x, 'source-in'); x.fillStyle = C.land; x.fillRect(0, 0, PW, PH); op(x, 'source-over'); drawRelief(x, C.dark ? .8 : .8);
+  x = wipe(B.lines); world(x); x.lineJoin = x.lineCap = 'round';
+  if (st.lay.riv) { x.strokeStyle = C.river; x.lineWidth = Math.min(1.9, .8 + k * .07) * (MW < 600 ? .6 : 1) / k; x.globalAlpha = .85; x.stroke(pRiv); }
+  x.globalAlpha = 1; x.strokeStyle = C.coast; x.lineWidth = .8 / k; x.stroke(pLake); x.stroke(LP);
+}
+/* territories: pigment, darker band along the inner edge, a lit upper-left lip */
+let hatch = null;
+function drawTerr() {
+  const x = wipe(B.terr), k0 = VT.k, k = k0 / (Math.min(1, .55 + .2 * Math.log2(k0)) * Math.max(.65, Math.min(1, MW / 800))), sel = st.sel && st.sel.t === 'civ' ? st.sel.id : null, pow = st.color === 'pow', lift = relOn();
+  if (!hatch) { const h = document.createElement('canvas'); h.width = h.height = 8; const q = h.getContext('2d'); q.strokeStyle = '#000'; q.lineWidth = 1.6; q.beginPath(); for (const o of [-8, 0, 8]) { q.moveTo(o - 1, 9); q.lineTo(o + 9, -1); } q.stroke(); hatch = h; }
+  for (const d of drawn) {
+    const p = pOf(d.kk), on = d.c.id === sel, hv = d.c.id === hov, dim = sel && !on, dom = !pow && st.dm === 'hl' && domSet.has(d.c.id), heg = pow && curSI.era.t === 'uni' && curSI.era.a.c.id === d.c.id;
+    world(x); x.save(); x.clip(p);
+    x.fillStyle = d.fill; x.globalAlpha = (d.apx ? .3 : pow ? .92 : C.dark ? .8 : .74) * (dim ? .5 : 1) + (hv || on ? .1 : 0); x.fill(p);
+    if (d.apx) { flat(x); const pt = x.createPattern(silTile(d.edge), 'repeat'); x.fillStyle = pt; x.globalAlpha = dim ? .25 : .5; x.fillRect(0, 0, PW, PH); world(x); }
+    x.lineJoin = 'round'; const f = dim ? .45 : 1;
+    if (!d.apx) { x.strokeStyle = d.edge; x.globalAlpha = .16 * f; x.lineWidth = 13 / k; x.stroke(p); x.globalAlpha = .22 * f; x.lineWidth = 6 / k; x.stroke(p); }
+    if (lift && !d.apx) { x.save(); x.translate(1.1 / k, 1.3 / k); x.strokeStyle = '#fff'; x.globalAlpha = (C.dark ? .26 : .5) * f; x.lineWidth = 2.6 / k; x.stroke(p); x.restore(); }
+    x.strokeStyle = on || dom || heg ? C.ink : d.edge; x.globalAlpha = (on || hv ? 1 : dom || heg ? .72 : .9) * f; x.lineWidth = (on || heg ? 4.6 : hv ? 3.8 : dom ? 2.8 : 2) / k;
+    if (d.apx) x.setLineDash([6 / k, 4 / k]); x.stroke(p); x.restore();
+  }
+  flat(x); op(x, 'destination-in'); x.drawImage(B.mask.c, 0, 0); op(x, 'source-over'); drawRelief(x, C.dark ? 1 : .95);
+}
+const tiles = {};
+function silTile(col) { if (!tiles[col]) { const h = document.createElement('canvas'), q = h.getContext('2d'); h.width = h.height = 8; q.drawImage(hatch, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = col; q.fillRect(0, 0, 8, 8); tiles[col] = h; } return tiles[col]; }
+/* stack everything: the slab casts a short edge downward, which is what gives the map its thickness */
+function compose() {
+  const lift = relOn(); let x = wipe(B.slab); x.drawImage(B.base.c, 0, 0);
+  if (lift) { silhouette(B.shade, B.disp.c, '#000'); op(x, 'source-atop', C.dark ? .2 : .1); for (const o of [1, 2, 3.2]) x.drawImage(B.shade.c, o * .7 * DPR, o * DPR); op(x, 'source-over'); }
+  x.drawImage(B.disp.c, 0, 0);
+  const o = cxM; flat(o); op(o, 'source-over'); o.drawImage(B.sea.c, 0, 0);
+  if (lift) { const h = Math.round(Math.min(4, 1.6 + VT.k * .35) * DPR), s = wipe(B.side); for (let i = h; i >= 1; i--) s.drawImage(B.slab.c, 0, i); op(s, 'source-atop'); s.globalAlpha = 1; s.fillStyle = C.rim; s.fillRect(0, 0, PW, PH); op(s, 'source-over'); o.drawImage(B.side.c, 0, 0); }
+  o.drawImage(B.slab.c, 0, 0); o.drawImage(B.lines.c, 0, 0);
+}
+function frame(now) {
+  rafM = 0; if (!geo) return; const t0 = performance.now(), dt = Math.min(60, now - lastF || 16); lastF = now; let snap = reduce;
+  if (need.view) { VT = {k: T.k, x: T.x, y: T.y}; cvM.style.transform = ''; drawBase(); need.view = false; need.terr = true; snap = true; viewAt = now; }
+  if (need.terr) { drawTerr(); need.terr = false; fadeT = now + 420; }
+  const d = B.disp.x; flat(d);
+  if (snap || now >= fadeT) { wipe(B.disp).drawImage(B.terr.c, 0, 0); fadeT = 0; }
+  else { const a = 1 - Math.exp(-dt / 95); op(d, 'destination-in', 1 - a); d.fillStyle = '#000'; d.fillRect(0, 0, PW, PH); op(d, 'lighter', a); d.drawImage(B.terr.c, 0, 0); op(d, 'source-over'); }
+  compose(); if (snap && !reduce) cost = cost * .5 + (performance.now() - t0) * .5;
+  if (fadeT) ask();
+}
+const ask = () => { if (!rafM) rafM = requestAnimationFrame(frame); };
+const redraw = view => { if (view) need.view = true; else need.terr = true; ask(); };
+/* while zooming, stretch the last picture at once and redraw it sharp as soon as the device can */
+function moved() {
+  const r = T.k / VT.k; cvM.style.transform = `translate(${T.x - VT.x * r}px,${T.y - VT.y * r}px) scale(${r})`;
+  clearTimeout(viewT); const wait = cost < 20 ? 0 : performance.now() - viewAt > 260 + cost ? 0 : 110;
+  if (wait) viewT = setTimeout(() => redraw(true), wait); else redraw(true);
+}
+function hitCiv(px, py) {
+  if (!geo || !pLand) return null; const x = (px - T.x) / T.k, y = (py - T.y) / T.k, LP = pCoast && T.k >= 2.4 ? pCoast : pLand;
+  if (!cv.isPointInPath(LP, x, y, 'evenodd')) return null;
+  for (let i = drawn.length - 1; i >= 0; i--) if (cv.isPointInPath(pOf(drawn[i].kk), x, y)) return drawn[i].c; return null;
+}
 if (hasD3) {
-  svgM = d3.select('#msvg'); gZ = svgM.append('g');
-  gG = gZ.append('path').attr('class', 'grat'); gLd = gZ.append('path').attr('class', 'land'); gK = gZ.append('path').attr('class', 'lake');
-  gR = gZ.append('path').attr('class', 'riv'); gT = gZ.append('g'); gP = svgM.append('g'); gE = svgM.append('g'); gO = svgM.append('g');
+  svgM = d3.select('#msvg'); gP = svgM.append('g'); gE = svgM.append('g'); gO = svgM.append('g');
   proj = d3.geoNaturalEarth1(); path = d3.geoPath(proj); T = d3.zoomIdentity;
-  zoom = d3.zoom().scaleExtent([1, 24]).on('zoom', e => { T = e.transform; gZ.attr('transform', T); overlay(); });
-  svgM.call(zoom).on('click', e => { if (!e.defaultPrevented && st.sel) select(null); });
+  zoom = d3.zoom().scaleExtent([1, 24]).on('zoom', e => { T = e.transform; moved(); overlay(); if (T.k > 2) loadCoast(); });
+  const at = e => { const r = mapEl.getBoundingClientRect(); return hitCiv(e.clientX - r.left, e.clientY - r.top); };
+  svgM.call(zoom).on('click', e => { if (e.defaultPrevented) return; const c = at(e); if (c) select({t: 'civ', id: c.id}, true); else if (st.sel) select(null); })
+    .on('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons || e.target !== svgM.node()) return; const c = at(e); svgM.style('cursor', c ? 'pointer' : null); hover(c ? c.id : null); if (c) tipAt(e, `<b>${esc(tr(c.n))}</b><span>c. ${fr(c.s, c.e)}</span>`); else tip.hidden = true; })
+    .on('pointerleave', () => { hover(null); tip.hidden = true; });
   $('zin').onclick = () => svgM.transition().duration(reduce ? 0 : 300).call(zoom.scaleBy, 1.7);
   $('zout').onclick = () => svgM.transition().duration(reduce ? 0 : 300).call(zoom.scaleBy, 1 / 1.7);
   $('zre').onclick = () => svgM.transition().duration(reduce ? 0 : 500).call(zoom.transform, d3.zoomIdentity);
+  const retheme = () => { readTheme(); if (geo) redraw(true); }; readTheme();
+  const obT = new MutationObserver(retheme); obT.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']}); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
 }
 function layout() {
   MW = mapEl.clientWidth; MH = mapEl.clientHeight; if (!geo || !MW) return;
-  proj.fitExtent([[6, 6], [MW - 6, MH - 6]], landF); path = d3.geoPath(proj); dC.clear(); cC.clear();
+  DPR = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(4.2e6 / (MW * MH))); PW = Math.round(MW * DPR); PH = Math.round(MH * DPR); DPR = PW / MW;
+  cvM.width = PW; cvM.height = PH; for (const n in B) if (n !== 'soft') { B[n].c.width = PW; B[n].c.height = PH; }
+  proj.fitExtent([[6, 6], [MW - 6, MH - 6]], landF); path = d3.geoPath(proj); pC.clear(); cC.clear(); pCoast = null;
+  pLand = new Path2D(path(landF)); pLake = new Path2D(path(lakeF)); pRiv = new Path2D(path(rivF)); pGrat = new Path2D(path(d3.geoGraticule10()));
   zoom.extent([[0, 0], [MW, MH]]).translateExtent([[-MW * .15, -MH * .15], [MW * 1.15, MH * 1.15]]);
-  gG.attr('d', path(d3.geoGraticule10())); gLd.attr('d', path(landF)); gK.attr('d', path(lakeF)); gR.attr('d', path(rivF));
-  gT.selectAll('path').remove(); svgM.call(zoom.transform, d3.zoomIdentity); drawMap();
+  svgM.call(zoom.transform, d3.zoomIdentity); redraw(true); drawMap();
 }
 function drawMap() {
   if (!geo) return;
   const y = st.y; curSI = shareInfo(y); shareMap = new Map(curSI.rk.map((o, i) => [o.c.id, {p: o.p, r: i + 1}])); const rk = curSI.rk; domSet = new Map(st.lay.dom ? rk.slice(0, st.top).map((o, i) => [o.c.id, i + 1]) : []);
-  const sel = st.sel && st.sel.t === 'civ' ? st.sel.id : null;
+  const sel = st.sel && st.sel.t === 'civ' ? st.sel.id : null, pow = st.color === 'pow';
   let act = st.lay.ter ? activeAt(y) : [];
   if (st.lay.dom && st.dm === 'only') act = act.filter(c => domSet.has(c.id) || c.id === sel);
-  gR.style('display', st.lay.riv ? null : 'none');
-  gT.selectAll('path.ter').data(act, c => c.id).join(
-    en => en.append('path').attr('class', 'ter')
-      .style('opacity', reduce ? 1 : 0).call(s => { if (!reduce) s.transition().duration(350).style('opacity', 1); })
-      .on('pointerenter', (e, c) => hover(c.id)).on('pointermove', (e, c) => tipAt(e, `<b>${esc(tr(c.n))}</b><span>c. ${fr(c.s, c.e)}</span>`)).on('pointerleave', () => hover(null))
-      .on('click', (e, c) => { e.stopPropagation(); select({t: 'civ', id: c.id}, true); }),
-    up => up,
-    ex => ex.classed('ter', false).classed('gone', true).call(s => reduce ? s.remove() : s.transition().duration(300).style('opacity', 0).remove())
-  ).attr('d', c => dOf(key(c, y))).classed('apx', c => c.kf[kfOf(c, y)][2] === 'h').classed('on', c => c.id === sel)
-   .classed('dim', c => !!sel && c.id !== sel).classed('hov', c => c.id === hov).classed('dom', c => st.color !== 'pow' && st.dm === 'hl' && domSet.has(c.id))
-   .classed('pw', st.color === 'pow').classed('heg', c => st.color === 'pow' && curSI.era.t === 'uni' && curSI.era.a.c.id === c.id)
-   .attr('fill', c => st.color !== 'pow' ? c.c : shareMap.has(c.id) ? powColor(shareMap.get(c.id).p) : '#bdb6a8')
-   .attr('stroke', c => st.color !== 'pow' ? c.c : shareMap.has(c.id) ? darken(powColor(shareMap.get(c.id).p)) : '#8f897e');
-  gT.selectAll('path.heg').raise();
-  gT.selectAll('path.dom').raise(); gT.select('path.on').raise();
+  const lv = c => c.id === sel ? 3 : domSet.has(c.id) ? 2 : 1;
+  const nx = act.map(c => { const i = kfOf(c, y), k = c.kf[i], fill = !pow ? c.c : shareMap.has(c.id) ? powColor(shareMap.get(c.id).p) : '#bdb6a8'; return {c, kk: c.id + '|' + i, a: k[3], apx: k[2] === 'h', fill, edge: darken(fill)}; }).sort((p, q) => lv(p.c) - lv(q.c) || q.a - p.a);
+  const sig = nx.map(d => d.kk + d.fill).join() + '/' + sel + [...domSet.keys()].join() + st.dm + st.color + curSI.era.t;
+  drawn = nx; if (sig !== drawMap.sig) { drawMap.sig = sig; redraw(false); }
   const lead = rk[0];
-  $('ybd').textContent = lead && (st.lay.dom || st.color === 'pow') ? eraText(curSI.era) : '';
-  $('lg').hidden = st.color !== 'pow';
+  $('ybd').textContent = lead && (st.lay.dom || pow) ? eraText(curSI.era) : '';
+  $('lg').hidden = !pow;
   overlay();
 }
 function overlay() {
@@ -403,8 +475,8 @@ function tipAt(e, html) {
   tip.style.transform = `translate(${x}px,${y}px)`;
 }
 function hover(id) {
-  hov = id; if (!id) tip.hidden = true;
-  if (gT) gT.selectAll('path.ter').classed('hov', c => c.id === hov);
+  if (id === hov) return; hov = id; if (!id) tip.hidden = true;
+  if (geo && !st.playing) redraw(false);
   document.querySelectorAll('#list [data-id]').forEach(b => b.classList.toggle('hov', b.dataset.id === hov));
   tsvg.querySelectorAll('.row').forEach(g => g.classList.toggle('hov', g.dataset.id === hov));
 }
@@ -460,7 +532,7 @@ function drawDetail(force) {
     const c = byId[s.id]; if (!c) return;
     const on = alive(c, y), i = c.kf.length ? (on ? kfOf(c, y) : kfNear(c, c.s)) : -1, k = i >= 0 ? c.kf[i] : null, rk = ranking(y), pos = rk.findIndex(o => o.c.id === c.id);
     const sig = ['c', c.id, on, i, pos, st.lang].join(); if (!force && sig === lastDet) return; lastDet = sig;
-    const pk = c.kf.length ? c.kf.reduce((b, q) => q[3] > b[3] ? q : b, c.kf[0]) : null, pky = pk ? Math.min(Math.max(pk[0], c.s), c.e, MAX) : null;
+    const pk = c.kf.length ? precise(c).reduce((b, q) => q[3] > b[3] ? q : b) : null, pky = pk ? Math.min(Math.max(pk[0], c.s), c.e, MAX) : null;
     const near = k && !(k[0] <= y && y <= k[1]) ? t('near') : '';
     const now = !on ? `<dd>${y < c.s ? t('notyet') : t('gone')}</dd>` : !k ? `<dd>${t('noterr')}</dd>` : k ? `<dd>${km(k[3])}<small>${t('bmap', {a: k[0] === k[1] ? fy(k[0]) : fr(k[0], k[1])})}${near}</small>${k[2] === 'h' ? `<small>${t('apx')}</small>` : ''}</dd>` : '<dd>—</dd>';
     el.innerHTML = `<div class="dh"><span class="sw" style="--c:${c.c}"></span><div><h3>${esc(tr(c.n))}</h3><div class="sub">${esc(tr(REGS.find(r => r.id === c.r).n))}${c.city ? ' · ' + esc(tr(c.city)) : ''}</div></div><button class="x" data-x aria-label="${t('close')}">×</button></div>
@@ -540,7 +612,7 @@ function drawTL() {
   for (const r of rows) {
     if (r.h) { s0 += `<text class="rh" x="0" y="${r.y + 14}">${esc(tr(r.h.n))}</text>`; continue; }
     const c = r.c, x0 = tx(Math.max(c.s, MIN - 60)), x1 = tx(Math.min(c.e, MAX + 60));
-    s0 += `<g class="row${inReg(c) ? '' : ' dim'}" data-id="${c.id}"><rect class="hit" x="0" y="${r.y}" width="${W}" height="${rh}" rx="4"/><text class="nm" x="${lw}" y="${r.y + rh / 2}" dy=".35em" text-anchor="end">${esc(narrow ? tr(c.sn) : tr(c.n))}</text>`
+    s0 += `<g class="row${inReg(c) ? '' : ' dim'}" data-id="${c.id}"><rect class="hit" x="0" y="${r.y}" width="${W}" height="${rh}" rx="4"/><text class="nm" x="${lw}" y="${r.y + rh / 2}" dy=".35em" text-anchor="end">${esc(narrow || tw(tr(c.n)) > lw - 6 ? tr(c.sn) : tr(c.n))}</text>`
       + `<g clip-path="url(#tcl)"><rect class="br" x="${x0}" y="${r.y + 5}" width="${Math.max(3, x1 - x0)}" height="${rh - 10}" rx="4" fill="${c.c}"/>${c.kf.map(k => k[0]).filter(v => v > c.s && v < MAX).map(v => `<line class="sn" x1="${tx(v)}" x2="${tx(v)}" y1="${r.y + 8}" y2="${r.y + rh - 8}"/>`).join('')}</g></g>`;
   }
   s0 += `<g>${s}</g>`;
@@ -605,8 +677,8 @@ function setRegion(id, z) {
 }
 function buildFilters() {
   const P = (on) => `aria-pressed="${!!on}"`;
-  const lic = {ter: `<svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 4l5-2 7 3-1 8-6 1-5-4z" fill="#c4553a" fill-opacity=".6" stroke="#c4553a"/></svg>`, city: pIcon('capital', 14), site: pIcon('site', 14), ev: glyph('battle', 16), dom: '<b style="font-size:13px">1.</b>', riv: `<svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 12c4-1 3-6 7-6s3-4 7-4" fill="none" stroke="#86afba" stroke-width="2"/></svg>`};
-  $('flay').innerHTML = ['ter', 'city', 'site', 'ev', 'dom', 'riv'].map(k => `<button class="chip" data-lay="${k}" ${P(st.lay[k])}>${lic[k]}${t('L_' + k)}</button>`).join('');
+  const lic = {ter: `<svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 4l5-2 7 3-1 8-6 1-5-4z" fill="#c4553a" fill-opacity=".6" stroke="#c4553a"/></svg>`, city: pIcon('capital', 14), site: pIcon('site', 14), ev: glyph('battle', 16), dom: '<b style="font-size:13px">1.</b>', riv: `<svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 12c4-1 3-6 7-6s3-4 7-4" fill="none" stroke="#86afba" stroke-width="2"/></svg>`, rel: `<svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 13L6 4l2.5 4L10.5 5 15 13z" fill="#a59a86"/><path d="M6 4l2.5 4L7 13H1z" fill="#fff" fill-opacity=".45"/></svg>`};
+  $('flay').innerHTML = ['ter', 'city', 'site', 'ev', 'dom', 'riv', 'rel'].map(k => `<button class="chip" data-lay="${k}" ${P(st.lay[k])}>${lic[k]}${t('L_' + k)}</button>`).join('');
   $('freg').innerHTML = [{id: 'all', n: [t('all'), t('all')]}, ...REGS].map(r => `<button class="chip" data-r="${r.id}" ${P(st.reg === r.id)}>${esc(tr(r.n))}</button>`).join('');
   $('ftop').innerHTML = [1, 3, 5].map(n => `<button data-top="${n}" ${P(st.top === n)}>${t('top')} ${n}</button>`).join('');
   $('fdm').innerHTML = ['hl', 'only'].map(m => `<button data-dm="${m}" ${P(st.dm === m)}>${t(m)}</button>`).join('');
@@ -614,7 +686,7 @@ function buildFilters() {
   $('fevk').innerHTML = KINDS.map(k => `<button class="chip" data-evk="${k}" ${P(st.evk[k])}>${glyph(k, 16)}${t('K_' + k)}</button>`).join('');
   $('fwin').innerHTML = [25, 100, 250, 0].map(w => `<button data-win="${w}" ${P(st.win === w)}>${t('W_' + (w || 'all'))}</button>`).join('');
   $('fimp').innerHTML = [1, 3].map(i => `<button data-imp="${i}" ${P(st.imp === i)}>${t('imp' + i)}</button>`).join('');
-  const off = ['ter', 'city', 'site', 'ev', 'dom', 'riv'].filter(k => !st.lay[k]).length + KINDS.filter(k => !st.evk[k]).length + (st.reg !== 'all');
+  const off = ['ter', 'city', 'site', 'ev', 'dom', 'riv', 'rel'].filter(k => !st.lay[k]).length + KINDS.filter(k => !st.evk[k]).length + (st.reg !== 'all');
   $('fsum').textContent = off ? (st.lang === 'pt' ? `${off} ajuste${off > 1 ? 's' : ''} ativo${off > 1 ? 's' : ''}` : `${off} active`) : '';
 }
 document.querySelector('.fg').addEventListener('click', e => {
@@ -624,7 +696,7 @@ document.querySelector('.fg').addEventListener('click', e => {
   else if (d.top) st.top = +d.top; else if (d.dm) st.dm = d.dm;
   else if (d.evk) st.evk[d.evk] = st.evk[d.evk] ? 0 : 1;
   else if (d.win) st.win = +d.win; else if (d.imp) st.imp = +d.imp; else return;
-  save(); buildFilters(); drawMap(); drawPanel(true); if (d.evk) drawTL();
+  save(); buildFilters(); if (d.lay === 'riv' || d.lay === 'rel') redraw(true); drawMap(); drawPanel(true); if (d.evk) drawTL();
 });
 function drawSpark() {
   const el = $('spark'), W = el.clientWidth, H = el.clientHeight; if (!W || !DATA) return;
@@ -648,31 +720,51 @@ function applyLang() {
   mmEl.querySelector('[data-c=civ]').textContent = t('mm_civ'); mmEl.querySelector('[data-c=pow]').textContent = t('mm_pow'); mmEl.setAttribute('aria-label', t('mmlabel')); markMM(); buildLegend();
   if (DATA) { buildFilters(); markSp(); setYear(st.y); drawPanel(true); drawTL(); }
 }
-document.querySelector('.lang').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) { st.lang = b.dataset.l; save(); dC.clear(); applyLang(); overlay(); } });
+document.querySelector('.lang').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) { st.lang = b.dataset.l; save(); applyLang(); overlay(); } });
 
 /* ---------- start ---------- */
 const roT = new ResizeObserver(() => { if (tlf.clientWidth !== tW) drawTL(); drawSpark(); }); roT.observe(tlf);
+const EMB = window.__ATLAS_FILES || null; // the offline copy carries its files inside the page
 async function fetchProg(url, cb) {
+  if (EMB) return EMB[url];
   const res = await fetch(url); if (!res.ok) throw new Error(res.status);
   const rd = res.body.getReader(), parts = []; let got = 0;
   for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; cb && cb(got); }
   return JSON.parse(await new Blob(parts).text());
 }
+/* relief.webp is a grey hillshade already in the map's projection; 206 is flat ground. Turn it into black and white with transparency. */
+async function loadRelief() {
+  try {
+    const src = EMB ? EMB['relief.webp'] : await (await fetch('relief.webp')).blob(), u = EMB ? src : URL.createObjectURL(src), im = new Image();
+    await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = u; });
+    const w = Math.min(im.naturalWidth, innerWidth < 700 ? 3000 : 5400), h = Math.round(w * im.naturalHeight / im.naturalWidth), c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0, w, h);
+    for (let y = 0; y < h; y += 256) { const n = Math.min(256, h - y), d = x.getImageData(0, y, w, n), a = d.data;
+      for (let i = 0; i < a.length; i += 4) { const v = a[i] - 206; if (v < 0) { a[i] = a[i + 1] = a[i + 2] = 0; a[i + 3] = Math.min(235, -v * 1.55); } else { a[i] = a[i + 1] = a[i + 2] = 255; a[i + 3] = Math.min(150, v * 3.1); } }
+      x.putImageData(d, 0, y); }
+    relief = c; if (!EMB) URL.revokeObjectURL(u); redraw(true);
+  } catch (e) {}
+}
+let coastP = null;
+function loadCoast() { coastP ||= fetchProg('coast.json').then(j => { coastF = topojson.feature(j, j.objects.land); if (T.k >= 2.4) redraw(true); }).catch(() => { coastP = null; }); }
 async function start() {
   applyLang(); ld.textContent = hasD3 ? t('loading', {k: 0}) : t('nolib');
   if (window.innerWidth < 600) $('flt').open = false;
-  try { DATA = await fetchProg('atlas.json'); } catch (e) { ld.textContent = t('failed'); return; }
+  try { DATA = await fetchProg('civs.json'); } catch (e) { ld.textContent = t('failed'); return; }
   REGS = DATA.regions; CIVS = DATA.civs; PLACES = DATA.places; EVENTS = DATA.events;
   byId = Object.fromEntries(CIVS.map(c => [c.id, c])); plById = Object.fromEntries(PLACES.map(p => [p.id, p])); evById = Object.fromEntries(EVENTS.map(e => [e.id, e]));
   if (st.sel && !({civ: byId, place: plById, event: evById}[st.sel.t] || {})[st.sel.id]) st.sel = null;
   if (st.reg !== 'all' && !BOX[st.reg]) st.reg = 'all';
-  if (QS && st.sel) { const o = st.sel.t === 'civ' ? byId[st.sel.id] : st.sel.t === 'place' ? plById[st.sel.id] : evById[st.sel.id]; if (o && !inReg(o)) st.reg = 'all'; if (!Q.has('y') && o) st.y = st.sel.t === 'event' ? o.y : st.sel.t === 'place' ? Math.max(o.a, MIN) : (o.kf.length ? Math.min(Math.max(o.kf.reduce((m, k) => k[3] > m[3] ? k : m, o.kf[0])[0], o.s, MIN), o.e, MAX) : Math.max(o.s, MIN)); }
+  if (QS && st.sel) { const o = st.sel.t === 'civ' ? byId[st.sel.id] : st.sel.t === 'place' ? plById[st.sel.id] : evById[st.sel.id]; if (o && !inReg(o)) st.reg = 'all'; if (!Q.has('y') && o) st.y = st.sel.t === 'event' ? o.y : st.sel.t === 'place' ? Math.max(o.a, MIN) : (o.kf.length ? Math.min(Math.max(precise(o).reduce((m, k) => k[3] > m[3] ? k : m)[0], o.s, MIN), o.e, MAX) : Math.max(o.s, MIN)); }
   applyLang(); drawSpark();
   if (!hasD3) return;
-  try { geo = await fetchProg('geo.json', g => ld.textContent = t('loading', {k: nf(Math.round(g / 1024))})); } catch (e) { ld.textContent = t('failed'); return; }
-  landF = topojson.feature(geo, geo.objects.land); lakeF = topojson.feature(geo, geo.objects.lakes); rivF = topojson.feature(geo, geo.objects.rivers);
-  for (const f of topojson.feature(geo, geo.objects.t).features) feats.set(f.id, f);
-  ld.remove(); layout(); drawPanel(true);
+  try {
+    let g1 = 0, g2 = 0; const pr = () => ld.textContent = t('loading', {k: nf(Math.round((g1 + g2) / 1024))});
+    const [base, terr] = await Promise.all([fetchProg('base.json', g => { g1 = g; pr(); }), fetchProg('terr.json', g => { g2 = g; pr(); })]);
+    landF = topojson.feature(base, base.objects.land); lakeF = topojson.feature(base, base.objects.lakes); rivF = topojson.feature(base, base.objects.rivers);
+    for (const f of topojson.feature(terr, terr.objects.t).features) feats.set(f.id, f); geo = true;
+  } catch (e) { ld.textContent = t('failed'); return; }
+  ld.remove(); loadRelief(); setTimeout(loadCoast, 2500); layout(); drawPanel(true);
   new ResizeObserver(() => { if (mapEl.clientWidth !== MW || mapEl.clientHeight !== MH) layout(); }).observe(mapEl);
   if (st.reg !== 'all' && !QS) zoomReg(); else if (st.sel && st.sel.t === 'civ') zoomCiv(byId[st.sel.id]);
   else if (st.sel && st.sel.t === 'place') zoomPt(plById[st.sel.id].lon, plById[st.sel.id].lat, 5);
